@@ -1,0 +1,20 @@
+---
+import StudyCaseDetailPage from "../../../components/StudyCaseDetailPage.astro";
+import { homepages } from "../../../content/homepage";
+
+export function getStaticPaths() {
+  const page = homepages.es;
+  const allStudyCases = [
+    ...(page.featuredStudyCase ? [page.featuredStudyCase] : []),
+    ...(page.studyCases ?? []),
+  ];
+
+  return allStudyCases.map((studyCase) => ({
+    params: { slug: studyCase.slug },
+    props: { studyCase },
+  }));
+}
+
+const { studyCase } = Astro.props;
+---
+<StudyCaseDetailPage page={homepages.es} studyCase={studyCase} />

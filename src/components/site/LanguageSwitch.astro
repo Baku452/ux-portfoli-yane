@@ -1,13 +1,23 @@
 ---
 import type { Locale } from "../../content/homepage";
 
-interface Props {
+/* interface Props {
   locale: Locale;
   label: string;
 }
 
 const { locale, label } = Astro.props;
-const alternateHref = locale === "en" ? "/es/" : "/";
+const alternateHref = locale === "en" ? "/es/" : "/"; */
+
+interface Props {
+  locale: Locale;
+  label: string;
+  href?: string;
+}
+
+const { locale, label, href } = Astro.props;
+const alternateHref = href ?? (locale === "en" ? "/es/" : "/");
+
 ---
 
 <a

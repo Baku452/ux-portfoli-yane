@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StudyCaseCard from "./home/study-case/StudyCaseCard.astro";
+import SiteFooter from "./home/SiteFooter.astro";
+import LanguageSwitch from "./site/LanguageSwitch.astro";
+import NavBar from "./site/NavBar.astro";
+import type { Homepage } from "../content/homepage";
+
+interface Props {
+  page: Homepage;
+}
+
+const { page } = Astro.props;
+const isEs = page.locale === "es";
+
+const allStudyCases = [
+  ...(page.featuredStudyCase ? [page.featuredStudyCase] : []),
+  ...(page.studyCases ?? []),
+];
+---
+
+<BaseLayout
+  title={`${page.labels.caseStudies} — ${page.name}`}
+  description={page.labels.caseStudiesTitle}
+  lang={page.locale}
+>
+  <div class="site-shell" id="top">
+    <NavBar labels={page.labels} locale={page.locale} activeSection="study-cases" />
+    <LanguageSwitch
+      locale={page.locale}
+      label={page.labels.languageSwitch}
+      href={isEs ? "/study-cases" : "/es/study-cases"}
+    />
+
+    <main class="content-layout">
+      <section class="archive-section" aria-labelledby="all-study-cases-title">
+        <header class="archive-header">
+          <a href={isEs ? "/es/" : "/"} class="back-button">
+            <span aria-hidden="true">←</span>
+            {isEs ? "Volver al inicio" : "Back to home"}
+          </a>
+          <p class="section-eyebrow">{page.labels.caseStudies}</p>
+          <h1 class="section-title" id="all-study-cases-title">
+            {isEs ? "Todos los casos de estudio" : "All case studies"}
+          </h1>
+        </header>
+
+        <div class="archive-grid">
+          {allStudyCases.map((studyCase) => (
+            <StudyCaseCard studyCase={studyCase} />
+          ))}
+        </div>
+      </section>
+
+      <SiteFooter page={page} />
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .archive-section {
+    padding-top: 64px;
+  }
+  .archive-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 30px;
+    margin-bottom: 36px;
+    border-radius: 999px;
+    background: var(--button-background);
+    color: var(--button-text);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .back-button span {
+    font-size: 1.3rem;
+    line-height: 0.8;
+  }
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 920px) {
+    .archive-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 650px) {
+    .back-button {
+      padding: 12px 18px;
+      font-size: 0.8rem;
+    }
+  }
+</style>

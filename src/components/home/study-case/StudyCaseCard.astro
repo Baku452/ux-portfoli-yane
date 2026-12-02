@@ -17,8 +17,10 @@ const { studyCase } = Astro.props;
 <style>
   .study-case-card {
     display: block;
-    min-height: 305px;
-    padding: 72px 40px 40px;
+    /* min-height: 305px;
+    padding: 72px 40px 40px; */
+    min-height: auto;
+    padding: 24px 40px;
     border-radius: 28px;
     background: var(--illustration-main);
   }
@@ -43,7 +45,7 @@ const { studyCase } = Astro.props;
     text-transform: uppercase;
   }
   p {
-    max-width: 47ch;
+    max-width: 100%;
     margin: 16px 0 0;
     color: color-mix(in srgb, var(--subheadline) 55%, var(--illustration-main));
     font-size: 1rem;

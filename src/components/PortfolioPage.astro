@@ -38,6 +38,7 @@ const { page } = Astro.props;
             experienceStartYear={page.experienceStartYear}
             projectCount={page.projectCount}
             labels={page.labels}
+            featuredProjectUrl={page.featuredProject.url}
           />
           <Footer
             role={page.role}
@@ -56,3 +57,447 @@ const { page } = Astro.props;
     </main>
   </div>
 </BaseLayout>
+
+<style>
+  :global(.content-layout) {
+    display: block !important;
+  }
+
+  /* Separación uniforme y amplia entre Home, Projects, StudyCase y About */
+  :global(.content-layout > section),
+  :global(.content-layout > .portfolio-grid + section) {
+    margin-top: clamp(64px, 6.5vw, 88px) !important;
+  }
+
+  /* Reduce el tamaño de + 02 y + 03 en las tarjetas de métricas */
+  :global(.portfolio-grid > .dashboard > section:nth-child(2) strong),
+  :global(.portfolio-grid > .dashboard > section:nth-child(2) [class*="stat"] h2),
+  :global(.portfolio-grid > .dashboard > section:nth-child(2) [class*="metric"] h2),
+  :global(.portfolio-grid > .dashboard > section:nth-child(2) [class*="value"]),
+  :global(.portfolio-grid > .dashboard > section:nth-child(2) [class*="number"]) {
+    font-size: clamp(1.75rem, 2.5vw, 2.35rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  :global(.content-layout > footer),
+  :global(.site-footer),
+  :global([class*="site-footer"]) {
+    margin-top: 40px !important;
+    padding-top: 8px !important;
+  }
+
+  /* Laptops de 13" y 15" (y escritorio estándar) */
+  @media (min-width: 961px) {
+    /* Tarjetas de Proyectos ocupando el 100% del ancho disponible */
+    :global(.content-layout > section:first-of-type .project-list),
+    :global(.content-layout > section:first-of-type .projects-grid) {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 16px !important;
+      width: 100% !important;
+    }
+
+    :global(.content-layout > section:first-of-type .project-card) {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Proporción del primer bloque del dashboard (2026 Portfolio.) */
+    :global(.portfolio-grid > .dashboard > *:first-child),
+    :global(.portfolio-grid .masthead) {
+      padding-top: clamp(32px, 4svh, 52px) !important;
+      padding-bottom: clamp(32px, 4svh, 52px) !important;
+      min-height: clamp(160px, 22svh, 225px) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    :global(.portfolio-grid .masthead h1),
+    :global(.portfolio-grid #hero-title) {
+      font-size: clamp(2.8rem, 4.4vw, 4.4rem) !important;
+      line-height: 1.02 !important;
+      margin-top: 4px !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* Tarjeta azul/morada (Product & UX Designer): más ancha y más baja como en la referencia */
+    :global(.portfolio-grid > .dashboard > footer > *:first-child),
+    :global(.portfolio-grid > .dashboard > *:last-child > *:first-child) {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      padding-top: 12px !important;
+      padding-bottom: 12px !important;
+      min-height: 0 !important;
+      height: 100% !important;
+      align-self: stretch !important;
+    }
+
+    :global(.portfolio-grid > .profile-card h1),
+    :global(.portfolio-grid > .profile-card h2),
+    :global(.portfolio-grid > .profile-card .profile-name) {
+      font-size: clamp(1.8rem, 1.55vw, 3rem) !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+    }
+
+    :global(.portfolio-grid > .profile-card p:not(:first-child)),
+    :global(.portfolio-grid > .profile-card .profile-copy p:last-of-type),
+    :global(.portfolio-grid > .profile-card .profile-bio) {
+      font-size: clamp(0.50rem, 0.82vw, 0.85rem) !important;
+      line-height: 1.45 !important;
+    }
+
+    :global(.portfolio-grid) {
+      display: grid !important;
+      grid-template-columns: minmax(230px, 0.78fr) minmax(0, 2.22fr) !important;
+      grid-template-rows: auto !important;
+      align-items: stretch !important;
+      align-content: center !important;
+      min-height: 100svh !important;
+      padding-top: clamp(16px, 2.5svh, 36px) !important;
+      padding-bottom: clamp(16px, 2.5svh, 36px) !important;
+    }
+
+    :global(.portfolio-grid > .dashboard) {
+      box-sizing: border-box !important;
+      position: relative !important;
+      top: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      height: auto !important;
+    }
+
+    :global(.portfolio-grid > .dashboard > *:last-child) {
+      margin-bottom: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    :global(.portfolio-grid > .profile-card) {
+      box-sizing: border-box !important;
+      position: relative !important;
+      top: 0 !important;
+      margin: 0 !important;
+      padding-bottom: 0 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      overflow: hidden !important;
+    }
+
+    :global(.portfolio-grid .profile-copy) {
+      position: relative;
+      z-index: 2;
+    }
+
+    :global(.portfolio-grid .portrait) {
+      position: absolute !important;
+      inset: auto 0 0 0 !important;
+      height: 62% !important;
+      display: flex !important;
+      align-items: flex-end !important;
+      justify-content: flex-start !important;
+      padding-left: 0 !important;
+      pointer-events: none;
+    }
+
+    :global(.portfolio-grid .portrait-image) {
+      width: auto !important;
+      height: 100% !important;
+      max-width: none !important;
+      object-fit: contain !important;
+      object-position: left bottom !important;
+    }
+
+    /* Fila inferior: mayor ancho para Product & UX Designer y alineación estirada */
+    :global(.portfolio-grid > .dashboard > footer),
+    :global(.portfolio-grid > .dashboard > *:last-child) {
+      grid-template-columns: minmax(0, 2.35fr) minmax(240px, 1fr) !important;
+      align-items: stretch !important;
+    }
+
+    :global(.portfolio-grid > .dashboard > *:last-child a),
+    :global(.portfolio-grid > .dashboard > *:last-child button),
+    :global(.portfolio-grid > .dashboard > *:last-child [class*="pill"]),
+    :global(.portfolio-grid > .dashboard > *:last-child [class*="item"]) {
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  }
+
+  /* Ajuste específico para laptops de 13" con poca altura (ej. 1280x720 / 1366x768) */
+  @media (min-width: 961px) and (max-height: 820px) {
+    /* 1. Espacios (padding y gap) más compactos para ganar aire vertical */
+    :global(.portfolio-grid) {
+      padding-top: 12px !important;
+      padding-bottom: 12px !important;
+      gap: 12px !important;
+    }
+
+    :global(.portfolio-grid > .dashboard) {
+      gap: 12px !important;
+    }
+
+    /* 2. Tamaños de texto y proporción del bloque blanco en laptop */
+    :global(.portfolio-grid .masthead h1),
+    :global(.portfolio-grid #hero-title) {
+      font-size: clamp(2.6rem, 4.2vw, 4rem) !important;
+      line-height: 1 !important;
+    }
+
+    :global(.portfolio-grid .hero-year) {
+      font-size: 0.9rem !important;
+      margin-bottom: 4px !important;
+    }
+
+    /* 3. Altura equilibrada del bloque blanco sin recortar la fila inferior */
+    :global(.portfolio-grid > .dashboard > *:first-child),
+    :global(.portfolio-grid .masthead) {
+      padding-top: 24px !important;
+      padding-bottom: 24px !important;
+      min-height: 138px !important;
+      height: auto !important;
+    }
+
+    :global(.portfolio-grid > .dashboard img) {
+      max-height: 175px !important;
+      width: 100% !important;
+      object-fit: fill !important;
+    }
+
+    :global(.portfolio-grid .portrait) {
+      position: absolute !important;
+      inset: auto 0 0 0 !important;
+      height: 62% !important;
+      display: flex !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      pointer-events: none;
+    }
+
+    :global(.portfolio-grid .portrait-image) {
+      width: auto !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+      object-position: bottom center !important;
+      transform: scale(1.18) translateY(4%) !important;
+      transform-origin: bottom center !important;
+    }
+
+    :global(.portfolio-grid > .profile-card img) {
+      position: absolute !important;
+      left: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      right: auto !important;
+      width: auto !important;
+      height: 72% !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: left bottom !important;
+      transform: scale(1.22) translateY(3%) !important;
+      transform-origin: left bottom !important;
+      pointer-events: none !important;
+    }
+
+    /* 4. Ajuste de la fila inferior para laptops de altura reducida */
+    :global(.portfolio-grid > .dashboard > *:last-child h2),
+    :global(.portfolio-grid > .dashboard > *:last-child h3) {
+      font-size: clamp(1.25rem, 1.75vw, 1.65rem) !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+    }
+
+    :global(.portfolio-grid > .dashboard > *:last-child > *) {
+      padding-top: 12px !important;
+      padding-bottom: 12px !important;
+    }
+  }
+
+  /* Ajuste igualitario de Proyectos (section:first-of-type) y Casos de estudio (section:nth-of-type(2)) en laptop */
+  @media (min-width: 961px) and (max-height: 900px) {
+    /* Reduce el título "My professional journey" a 24px */
+    :global(#about-me-title),
+    :global(h2#about-me-title.section-title) {
+      font-size: clamp(24px, 1.7vw, 36px) !important;
+      line-height: 1.15 !important;
+    }
+
+    /* Misma separación amplia entre todas las secciones en laptop */
+    :global(.content-layout > section) {
+      margin-top: 64px !important;
+    }
+
+    :global(.content-layout > section:first-of-type),
+    :global(.content-layout > section:nth-of-type(2)) {
+      margin-top: 64px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 16px !important;
+    }
+
+    :global(.content-layout > section:first-of-type > *:nth-child(2)),
+    :global(.content-layout > section:nth-of-type(2) > *:nth-child(2)) {
+      padding-top: 0px !important;
+      padding-bottom: 0px !important;
+      min-height: 0 !important;
+    }
+
+    :global(.content-layout > section:first-of-type img),
+    :global(.content-layout > section:nth-of-type(2) img) {
+      max-height: 230px !important;
+      width: auto !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+    }
+
+    :global(.content-layout > section:first-of-type h2),
+    :global(.content-layout > section:first-of-type h3),
+    :global(.content-layout > section:nth-of-type(2) h2),
+    :global(.content-layout > section:nth-of-type(2) h3) {
+      font-size: clamp(24px, 1.7vw, 36px) !important;
+      line-height: 1.15 !important;
+    }
+
+    :global(.content-layout > section:first-of-type p),
+    :global(.content-layout > section:nth-of-type(2) p) {
+      font-size: 12px !important;
+      line-height: 1.4 !important;
+    }
+
+    :global(.content-layout > section:first-of-type > *:nth-child(3)),
+    :global(.content-layout > section:nth-of-type(2) > *:nth-child(3)) {
+      margin-top: 16px !important;
+      gap: 16px !important;
+    }
+
+    :global(.content-layout > section:first-of-type > *:nth-child(3) > *),
+    :global(.content-layout > section:nth-of-type(2) > *:nth-child(3) > *) {
+      padding-top: 18px !important;
+      padding-bottom: 18px !important;
+      box-sizing: border-box !important;
+    }
+  }
+
+  /* Control de tamaño de la foto en monitores grandes (27") */
+  @media (min-width: 1600px) {
+    :global(.portfolio-grid .portrait) {
+      height: 100% !important;
+    }
+
+    :global(.portfolio-grid > .profile-card img) {
+      height: 100% !important;
+      max-height: 64% !important;
+      transform: scale(1) translateY(0) !important;
+    }
+  }
+
+  /* Tablets y móviles */
+  @media (max-width: 960px) {
+    :global(.portfolio-grid > .profile-card) {
+      height: auto !important;
+      padding-bottom: 24px !important;
+    }
+
+    :global(.portfolio-grid .portrait) {
+      position: relative !important;
+      height: auto !important;
+      margin-top: 20px;
+    }
+
+    :global(.portfolio-grid .portrait-image) {
+      width: min(100%, 260px) !important;
+      height: auto !important;
+      transform: none !important;
+    }
+
+    :global(.portfolio-grid > .profile-card img) {
+      position: relative !important;
+      height: auto !important;
+      transform: none !important;
+    }
+  }
+
+  /* Ajustes exclusivos para pantallas de laptop (961px - 1599px) */
+  @media (min-width: 961px) and (max-width: 1599px) {
+    :global(.content-layout > section:nth-of-type(3) p.about-paragraph) {
+      font-size: 16px !important;
+      line-height: 1.45 !important;
+    }
+
+    :global(.content-layout > section:nth-of-type(3) h3) {
+      font-size: 24px !important;
+      line-height: 1.2 !important;
+      margin-bottom: 18px !important;
+    }
+
+    /* Reducir margen superior del bloque Experience en laptop */
+    :global(.content-layout > section:nth-of-type(3) .about-group:not(.skills-group)) {
+      margin-top: 20px !important;
+    }
+
+    /* Experiencia en cuadrícula 2x2 */
+    :global(ol.experience-list) {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      margin: 0 !important;
+    }
+
+    :global(ol.experience-list > li) {
+      width: 100% !important;
+      min-height: 68px !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Habilidades / Skills en fila de píldoras horizontales */
+    :global(ul.skills-list) {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 12px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+    }
+
+    :global(ul.skills-list > li) {
+      display: inline-flex !important;
+      align-items: center !important;
+      width: auto !important;
+      max-width: fit-content !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      flex: 0 0 auto !important;
+      padding: 12px 22px !important;
+      border-radius: 999px !important;
+      box-sizing: border-box !important;
+    }
+
+    :global(ol.experience-list > li span.position) {
+      font-size: 14px !important;
+      line-height: 1.35 !important;
+    }
+
+    :global(ol.experience-list > li span.period) {
+      font-size: 14px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      line-height: 1.35 !important;
+    }
+
+    /* Reducir margen superior de Skills a 20px en laptop */
+    :global(.about-group.skills-group) {
+      margin-top: 20px !important;
+    }
+  }
+</style>

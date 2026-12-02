@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "./home/projects/ProjectCard.astro";
+import SiteFooter from "./home/SiteFooter.astro";
+import LanguageSwitch from "./site/LanguageSwitch.astro";
+import NavBar from "./site/NavBar.astro";
+import type { Homepage } from "../content/homepage";
+
+interface Props {
+  page: Homepage;
+}
+
+const { page } = Astro.props;
+const isEs = page.locale === "es";
+
+// Une el proyecto destacado y los proyectos de la lista (ajustaremos el nombre si Projects.astro usa otra estructura)
+const allProjects = [
+  ...(page.featuredProject ? [page.featuredProject] : []),
+  ...(page.projects ?? []),
+];
+---
+
+<BaseLayout
+  title={`${isEs ? "Todos los proyectos" : "All projects"} — ${page.name}`}
+  description={page.introduction}
+  lang={page.locale}
+>
+  <div class="site-shell" id="top">
+    <NavBar labels={page.labels} locale={page.locale} activeSection="projects" />
+    <LanguageSwitch
+      locale={page.locale}
+      label={isEs ? "Cambiar idioma a inglés" : "Switch language to Spanish"}
+      href={isEs ? "/projects" : "/es/projects"}
+    />
+    <!-- <LanguageSwitch
+     locale={page.locale}
+     label={isEs ? "Cambiar idioma a inglés" : "Switch language to Spanish"}
+    /> -->
+
+    <main class="content-layout">
+      <section class="archive-section">
+        <header class="archive-header">
+          <a href={isEs ? "/es" : "/"} class="back-button">
+            <span aria-hidden="true">←</span> {isEs ? "Volver al inicio" : "Back to home"}
+          </a>
+          <span class="eyebrow">{isEs ? "PROYECTOS" : "PROJECTS"}</span>
+          <h1 class="section-title">
+            {isEs ? "Todos los proyectos" : "All projects"}
+          </h1>
+        </header>
+
+        <div class="projects-grid">
+          {allProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+
+      <SiteFooter page={page} />
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .archive-section {
+    padding-top: 64px;
+  }
+
+  .archive-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 30px;
+  margin-bottom: 36px;
+  border-radius: 999px;
+  background: var(--button-background);
+  color: var(--button-text);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.back-button span {
+  font-size: 1.3rem;
+  line-height: 0.8;
+}
+
+@media (max-width: 650px) {
+  .back-button {
+    padding: 12px 18px;
+    font-size: 0.8rem;
+  }
+}
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--subheadline);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 920px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

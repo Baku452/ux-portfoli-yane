@@ -1,0 +1,167 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StudyCaseCard from "./home/study-case/StudyCaseCard.astro";
+import SiteFooter from "./home/SiteFooter.astro";
+import LanguageSwitch from "./site/LanguageSwitch.astro";
+import NavBar from "./site/NavBar.astro";
+import type { Homepage, StudyCase } from "../content/homepage";
+
+interface Props {
+  page: Homepage;
+  studyCase: StudyCase;
+}
+
+const { page, studyCase } = Astro.props;
+const isEs = page.locale === "es";
+
+const allStudyCases = [
+  ...(page.featuredStudyCase ? [page.featuredStudyCase] : []),
+  ...(page.studyCases ?? []),
+];
+
+const otherStudyCases = allStudyCases.filter((item) => item.slug !== studyCase.slug);
+---
+
+<BaseLayout
+  title={`${studyCase.title} — ${page.name}`}
+  description={studyCase.description}
+  lang={page.locale}
+>
+  <div class="site-shell" id="top">
+    <NavBar labels={page.labels} locale={page.locale} activeSection="study-cases" />
+    <LanguageSwitch
+      locale={page.locale}
+      label={page.labels.languageSwitch}
+      href={isEs ? `/study-cases/${studyCase.slug}` : `/es/study-cases/${studyCase.slug}`}
+    />
+
+    <main class="content-layout">
+      <article class="detail-article">
+        <header class="detail-header">
+          <a href={isEs ? "/es/study-cases" : "/study-cases"} class="back-button">
+            <span aria-hidden="true">←</span>
+            {isEs ? "Volver a casos de estudio" : "Back to case studies"}
+          </a>
+          <span class="detail-pill">{studyCase.client}</span>
+          <h1 class="detail-title">{studyCase.title}</h1>
+          <p class="detail-description">{studyCase.description}</p>
+        </header>
+
+        {studyCase.image && (
+          <figure class="detail-media">
+            <img
+              src={studyCase.detailImage || studyCase.image}
+              alt={studyCase.title}
+            />          
+          </figure>
+        )}
+      </article>
+
+      {otherStudyCases.length > 0 && (
+        <section class="other-items" aria-labelledby="other-study-cases-title">
+          <h2 class="section-title" id="other-study-cases-title">
+            {isEs ? "Otros casos de estudio" : "Other case studies"}
+          </h2>
+          <div class="items-grid">
+            {otherStudyCases.map((item) => (
+              <StudyCaseCard studyCase={item} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <SiteFooter page={page} />
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .detail-article {
+    padding-top: 64px;
+  }
+  .detail-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 36px;
+  }
+  .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 30px;
+    margin-bottom: 36px;
+    border-radius: 999px;
+    background: var(--button-background);
+    color: var(--button-text);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .back-button span {
+    font-size: 1.3rem;
+    line-height: 0.8;
+  }
+  .detail-pill {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-pill-border);
+    border-radius: 999px;
+    background: var(--card-pill-background);
+    color: var(--highlight-purple);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+  }
+  .detail-title {
+    margin: 0;
+    color: var(--subheadline);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+  .detail-description {
+    width: 100%;
+    max-width: none;
+    margin: 18px 0 0;
+    color: color-mix(in srgb, var(--subheadline) 65%, var(--illustration-main));
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .detail-media {
+    margin: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--illustration-main);
+  }
+  .detail-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .other-items {
+    width: 100%;
+  }
+  .other-items .section-title {
+    margin-bottom: 32px;
+  }
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 920px) {
+    .items-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 650px) {
+    .back-button {
+      padding: 12px 18px;
+      font-size: 0.8rem;
+    }
+  }
+</style>

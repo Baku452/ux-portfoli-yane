@@ -12,17 +12,7 @@ const { project, viewCaseStudy } = Astro.props;
 <article class="featured-project">
   <div class="project-preview" aria-hidden="true">
     <div class="project-window">
-      <div class="project-window__panel">
-        <span>Gore Cusco</span>
-        <strong>SIGI – PRE</strong>
-      </div>
-      <div class="project-window__form">
-        <span>Usuario</span>
-        <i></i>
-        <span>Contraseña</span>
-        <i></i>
-        <b></b>
-      </div>
+      <img src={project.image || "/images/projects/hero-preview.png"} alt={project.title} />
     </div>
   </div>
   <div class="featured-project__content">
@@ -51,13 +41,19 @@ const { project, viewCaseStudy } = Astro.props;
     background: var(--illustration-tertiary);
   }
   .project-window {
-    display: grid;
-    width: min(100%, 605px);
-    grid-template-columns: 1fr 1.14fr;
-    overflow: hidden;
-    border-radius: 18px;
-    background: var(--illustration-main);
-    box-shadow: 0 24px 26px rgb(21 22 28 / 25%);
+  display: block;
+  width: min(100%, 480px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--illustration-main);
+  box-shadow: 0 24px 26px rgb(21 22 28 / 25%);
+}
+
+  .project-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
   .project-window__panel,
   .project-window__form {

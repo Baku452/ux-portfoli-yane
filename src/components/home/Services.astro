@@ -7,33 +7,28 @@ interface Props {
   experienceStartYear: number;
   projectCount: string;
   labels: Labels;
+  featuredProjectUrl: string;
 }
 
-const { services, experienceStartYear, projectCount, labels } = Astro.props;
+const { experienceStartYear, projectCount, labels, featuredProjectUrl } = Astro.props;
 const yearsExperience = new Date().getFullYear() - experienceStartYear;
+const isEs = Astro.url.pathname.startsWith("/es");
 ---
 
 <section class="work-grid" id="work" aria-label={labels.portfolioOverview}>
   <a
     class="featured-work"
-    href="#services"
-    aria-label={labels.viewSelectedWork}
+    href={featuredProjectUrl}
+    aria-label={isEs ? "Último proyecto" : "Latest project"}
   >
-    <span class="project-kicker">{labels.selectedWork}</span>
+    <span class="latest-project-title">
+      {isEs ? "Último proyecto" : "Latest project"}
+    </span>
     <span class="project-arrow">
       <Icon name="hugeicons:arrow-up-right-01" size={18} />
     </span>
     <div class="project-window" aria-hidden="true">
-      <div class="window-bar">
-        <i></i>
-        <i></i>
-        <i></i>
-      </div>
-      <div class="window-body">
-        <strong>UX/UI</strong>
-        <span></span>
-        <span></span>
-      </div>
+      <img src="/images/hero-preview.png" alt="" />
     </div>
   </a>
 
@@ -47,10 +42,85 @@ const yearsExperience = new Date().getFullYear() - experienceStartYear;
       <span>{labels.projects}</span>
     </article>
   </div>
-
-  <div class="service-strip" id="services">
-    {services.map((service) => (
-      <span>{service.title}</span>
-    ))}
-  </div>
 </section>
+
+<style>
+  .featured-work {
+    position: relative;
+    min-height: 270px;
+    padding: 48px 24px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .latest-project-title {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #9e6b14;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .project-window {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: min(100%, 350px);
+    height: auto;
+    max-height: none;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .project-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+  }
+
+  .metric {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .metric strong {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1;
+  }
+
+  @media (max-width: 760px) {
+    .featured-work {
+      min-height: 230px;
+      padding: 46px 16px 20px;
+    }
+
+    .latest-project-title {
+      top: 18px;
+      left: 20px;
+      font-size: 0.72rem;
+    }
+
+    .project-window {
+      width: min(100%, 300px);
+    }
+
+    .metric strong {
+      font-size: 2.2rem;
+    }
+  }
+</style>
