@@ -1,0 +1,21 @@
+---
+import ProjectDetailPage from "../../components/ProjectDetailPage.astro";
+import { homepages } from "../../content/homepage";
+
+export function getStaticPaths() {
+  const page = homepages.en;
+  const allProjects = [
+    ...(page.featuredProject ? [page.featuredProject] : []),
+    ...(page.projects ?? []),
+  ];
+
+  return allProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectDetailPage page={homepages.en} project={project} />

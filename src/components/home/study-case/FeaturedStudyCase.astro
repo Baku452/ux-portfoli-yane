@@ -9,31 +9,21 @@ interface Props {
 const { studyCase, viewCaseStudy } = Astro.props;
 ---
 
-<article class="featured-study-case">
+<a class="featured-study-case" href={studyCase.url}>
   <div class="project-preview" aria-hidden="true">
     <div class="project-window">
-      <div class="project-window__panel">
-        <span>Gore Cusco</span>
-        <strong>SIGI – PRE</strong>
-      </div>
-      <div class="project-window__form">
-        <span>Usuario</span>
-        <i></i>
-        <span>Contraseña</span>
-        <i></i>
-        <b></b>
-      </div>
+      <img src={studyCase.image || "/images/study-cases/hero-preview.png"} alt={studyCase.title} />
     </div>
   </div>
   <div class="featured-project__content">
     <span class="project-client">{studyCase.client}</span>
     <h3>{studyCase.title}</h3>
     <p>{studyCase.description}</p>
-    <a href={studyCase.url}>
+    <span class="featured-study-case__link">
       {viewCaseStudy} <span aria-hidden="true">→</span>
-    </a>
+    </span>
   </div>
-</article>
+</a>
 
 <style>
   .featured-study-case {
@@ -43,6 +33,8 @@ const { studyCase, viewCaseStudy } = Astro.props;
     overflow: hidden;
     border-radius: 34px;
     background: var(--illustration-main);
+    text-decoration: none;
+    color: inherit;
   }
   .project-preview {
     display: grid;
@@ -51,14 +43,20 @@ const { studyCase, viewCaseStudy } = Astro.props;
     background: var(--illustration-tertiary);
   }
   .project-window {
-    display: grid;
-    width: min(100%, 605px);
-    grid-template-columns: 1fr 1.14fr;
-    overflow: hidden;
-    border-radius: 18px;
-    background: var(--illustration-main);
-    box-shadow: 0 24px 26px rgb(21 22 28 / 25%);
-  }
+  display: block;
+  width: min(100%, 480px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--illustration-main);
+  box-shadow: 0 24px 26px rgb(21 22 28 / 25%);
+}
+
+.project-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
   .project-window__panel,
   .project-window__form {
     display: grid;
@@ -130,12 +128,12 @@ const { studyCase, viewCaseStudy } = Astro.props;
     font-size: 1rem;
     line-height: 1.65;
   }
-  a {
+  .featured-study-case__link {
     color: color-mix(in srgb, var(--subheadline) 65%, var(--illustration-main));
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.85rem;
   }
-  a span {
+  .featured-study-case__link span {
     margin-left: 8px;
     font-size: 1.2rem;
   }

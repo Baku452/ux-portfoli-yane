@@ -14,11 +14,17 @@ const { page } = Astro.props;
   aria-labelledby="hero-title"
   id="top"
 >
-  <p>
-    {page.availability.split("·").at(-1)?.trim() ?? new Date().getFullYear()}
+  <p class="hero-year">
+    {page.availability.split("·").at(-1)?.trim()}
   </p>
   <h1 id="hero-title">
     {page.labels.portfolio}
     <span>.</span>
   </h1>
 </section>
+
+<style>
+  .masthead .hero-year {
+    color: #9B7AC9 !important; /* Lila principal */
+  }
+</style>

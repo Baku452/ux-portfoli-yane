@@ -70,8 +70,9 @@ const { title, description, lang = "en" } = Astro.props;
     --card-pill-background: #ece6ec;
     --card-pill-border: #9b7ac9;
     --contact-gradient: linear-gradient(135deg, #d6d8e3 0%, #edeef2 100%);
-    --content-gutter: 250px;
-    --section-gap: clamp(64px, 8vh, 96px);
+    --content-gutter: 250px; 
+    /* --section-gap: clamp(64px, 8vh, 96px); */
+    --section-gap: clamp(150px, 12vh, 150px);
     --section-scroll-offset: clamp(64px, 7vh, 88px);
     --nav-rail-collapsed: 76px;
     --nav-rail-expanded: var(--content-gutter);
@@ -556,7 +557,12 @@ const { title, description, lang = "en" } = Astro.props;
     background: var(--button-background);
     color: var(--button-text);
   }
-
+  @media (min-width: 921px) and (max-width: 1440px) {
+  :root {
+    --content-gutter: 110px;
+    --nav-rail-expanded: 220px;
+  }
+  }
   @media (max-width: 920px) {
     :root {
       --content-gutter: 20px;

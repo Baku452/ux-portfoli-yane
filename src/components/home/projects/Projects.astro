@@ -23,7 +23,10 @@ const { page } = Astro.props;
         {page.labels.featuredProjects}
       </h2>
     </div>
-    <a class="projects-more" href="#projects">
+    <a
+      class="projects-more"
+      href={page.locale === "es" ? "/es/projects" : "/projects"}
+    >
       {page.labels.viewMore} <span aria-hidden="true">→</span>
     </a>
   </header>

@@ -6,17 +6,23 @@ export interface Service {
 }
 
 export interface Project {
+  slug: string; /*Add*/
   client: string;
   title: string;
   description: string;
   url: string;
+  image?: string;
+  detailImage?: string;
 }
 
 export interface StudyCase {
+  slug: string; //add
   client: string;
   title: string;
   description: string;
   url: string;
+  image?: string; //add
+  detailImage?: string;
 }
 
 export interface AboutMeContent {
@@ -35,7 +41,9 @@ export interface ContactContent {
   title: string;
   description: string;
   linkedIn: string;
+  linkedInUrl: string;
   behance: string;
+  behanceUrl: string;
 }
 
 export interface Labels {
@@ -84,7 +92,7 @@ export interface Homepage {
 
 const shared = {
   name: "Aurora Alvarez",
-  email: "hello@example.com",
+  email: "aurora.alvarezbarriga@gmail.com",
   experienceStartYear: 2024,
   projectCount: "03",
   resumeUrl: "/Yanela_Alvarez_UX_Designer_Resume.pdf",
@@ -98,7 +106,7 @@ export const homepages: Record<Locale, Homepage> = {
     introduction:
       "I turn complex products into clear, useful experiences — from the first sketch to the final interaction.",
     availability: "Available for select projects · 2026",
-    location: "Based in Lima · Working worldwide",
+    location: "Peru",
     aboutTitle: "Designing with curiosity, clarity, and care.",
     aboutBody:
       "I partner with ambitious teams to understand their users, sharpen the product story, and design experiences that feel inevitable.",
@@ -119,43 +127,47 @@ export const homepages: Record<Locale, Homepage> = {
           "Expressive, accessible interfaces built to stay coherent as products grow.",
       },
     ],
+    // EDICION en Ingles - de cada proyecto o caso de estudio
     featuredProject: {
-      client: "Regional Government of Cusco",
-      title: "SIGI-PRE · Modernizing investment management",
+      slug: "SIGI",
+      client: "REGIONAL GOVERNMENT OF CUSCO",
+      title: "CUSCO REGIONAL GOVERNMENT MODERNIZATION PROJECT",
       description:
-        "An initiative for the Regional Government of Cusco to modernize public management by improving internal processes. I designed SIGI-PRE to give regional investments efficient visibility and control, from sign-in to internal review flows.",
-      url: "#projects",
+        "An initiative for the Regional Government of Cusco to modernize public management by improving internal processes.",
+      url: "/projects/sigi-pre",
+      image: "/images/projects/hero-preview.png",
+      detailImage: "/images/projects/sigi-pre.png",
     },
     projects: [
       {
-        client: "Regional Government of Cusco",
-        title: "SIGI-PRE · Investment management",
+        slug: "investment-management",
+        client: "QOSQOMPOSTA",
+        title: "INFORMATION ARCHITECTURE & WEB DESIGN",
         description:
-          "A system that gives the Regional Government of Cusco visibility and control over regional investments.",
-        url: "#projects",
-      },
-      {
-        client: "Regional Government of Cusco",
-        title: "SIGI-PRE · Investment management",
-        description:
-          "A system that gives the Regional Government of Cusco visibility and control over regional investments.",
-        url: "#projects",
+          "A project for Qosqomposta focused on structuring its information and designing a web experience aligned with its workflow.",
+        url: "/projects/investment-management",
+        image: "/images/projects/sigi-pre.png",
       },
     ],
     featuredStudyCase: {
-      client: "Regional Government of Cusco",
-      title: "SIGI-PRE · Modernizing investment management",
+      slug: "sigi-pre-modernizing",
+      client: "CONECTO",
+      title: "MENTORSHIP & CAREER GUIDANCE APP",
       description:
-        "A case study on simplifying the internal review process for regional investments, from sign-in and permissions to decision-ready tracking.",
-      url: "#study-cases",
+        "A case study on an app built to connect people with mentors and guide their professional career growth.",
+      url: "/study-cases/sigi-pre-modernizing",
+      image: "/images/study-cases/hero-preview.png",
+      detailImage: "/images/study-cases/sigi-pre.png",
     },
     studyCases: [
       {
-        client: "Regional Government of Cusco",
-        title: "SIGI-PRE · Access and onboarding",
+        slug: "sigi-pre-onboarding",
+        client: "TOURISM WEB",
+        title: "INFORMATION ARCHITECTURE & DESIGN",
         description:
-          "How the sign-in experience and initial setup were made clearer for public-sector teams.",
-        url: "#study-cases",
+          "A case study on researching, structuring information, and designing a web experience tailored to tourism in the city of Cusco.",
+        url: "/study-cases/sigi-pre-onboarding",
+        image: "/images/study-cases/sigi-pre.png",
       },
     ],
     aboutMe: {
@@ -163,13 +175,12 @@ export const homepages: Record<Locale, Homepage> = {
       title: "My professional journey",
       paragraphs: [
         "My journey began in Systems Engineering, where I learned about logic, structure, and problem-solving. Over time, I discovered a special interest in designing digital experiences and began specializing in UX/UI design.",
-        "My technical background became one of my greatest strengths: a bridge between analytical engineering thinking and the creativity of design. Today I turn business processes and needs into functional, intuitive digital interfaces that make people's lives easier.",
+        "My technical background became one of my greatest strengths: a bridge between analytical engineering thinking and the creativity of design.",
       ],
       experienceTitle: "Experience",
       skillsTitle: "Skills",
       facts: [
         { label: "Profession", value: "Systems Engineer · UAC" },
-        { label: "Specialization", value: "UX/UI Design · Toulouse Lautrec" },
         {
           label: "Languages",
           value: "Spanish (native) · English · Portuguese",
@@ -192,11 +203,6 @@ export const homepages: Record<Locale, Homepage> = {
           role: "Programmer",
           organization: "VALENCIA TRAVEL",
         },
-        {
-          period: "2020 · Present",
-          role: "Design & Development",
-          organization: "FREELANCE",
-        },
       ],
       skills: [
         "Figma",
@@ -204,12 +210,9 @@ export const homepages: Record<Locale, Homepage> = {
         "User research",
         "Wireframing",
         "Prototyping",
-        "Project management",
         "Accessibility",
         "Teamwork",
         "Communication",
-        "Planning",
-        "HTML/CSS",
         "Scrum",
       ],
     },
@@ -219,7 +222,9 @@ export const homepages: Record<Locale, Homepage> = {
       description:
         "Always open to conversations about design, technology, and new opportunities.",
       linkedIn: "/in/yanela-alvarez",
+      linkedInUrl: "https://www.linkedin.com/in/yanela-alvarez",
       behance: "/yanelaalvarez",
+      behanceUrl: "https://www.behance.net/yanelaalvarez",
     },
     labels: {
       home: "Home",
@@ -249,7 +254,7 @@ export const homepages: Record<Locale, Homepage> = {
     introduction:
       "Convierto productos complejos en experiencias claras y útiles, desde el primer boceto hasta la interacción final.",
     availability: "Disponible para proyectos seleccionados · 2026",
-    location: "En Lima · Trabajando globalmente",
+    location: "Peru",
     aboutTitle: "Diseñando con curiosidad, claridad y cuidado.",
     aboutBody:
       "Colaboro con equipos ambiciosos para comprender a sus usuarios, definir la historia del producto y diseñar experiencias que se sientan inevitables.",
@@ -270,43 +275,49 @@ export const homepages: Record<Locale, Homepage> = {
           "Interfaces expresivas y accesibles que mantienen su coherencia al crecer.",
       },
     ],
+
+    // EDICION en Español - de cada proyecto o caso de estudio
+    // 1. TARJETA GRANDE DE ARRIBA (1 proyecto)
     featuredProject: {
+      slug: "sigi-pre",
       client: "Gobierno Regional del Cusco",
-      title: "SIGI-PRE · Modernización de la gestión de inversiones",
-      description:
-        "Iniciativa del Gobierno Regional del Cusco para modernizar la gestión pública mediante la optimización de procesos internos. Diseñé el sistema SIGI-PRE para dar seguimiento y control eficiente a las inversiones regionales, desde el inicio de sesión hasta los flujos internos de revisión.",
-      url: "#projects",
+      title: "PROYECTO DE MODERNIZACIÓN DEL GOBIERNO REGIONAL DEL CUSCO",
+      description: "Una iniciativa para el Gobierno Regional del Cusco orientada a modernizar la gestión pública mediante la mejora de los procesos internos.",
+      url: "/es/projects/sigi-pre",
+      image: "/images/projects/hero-preview.png",
+      detailImage: "/images/projects/sigi-pre.png",
     },
+
+    // 2. TARJETAS BLANCAS DE ABAJO (2 proyectos separados por coma)
     projects: [
       {
-        client: "Gobierno Regional del Cusco",
-        title: "SIGI-PRE · Gestión de inversiones",
-        description:
-          "Sistema para el Gobierno Regional del Cusco que da seguimiento y control a las inversiones regionales.",
-        url: "#projects",
-      },
-      {
-        client: "Gobierno Regional del Cusco",
-        title: "SIGI-PRE · Gestión de inversiones",
-        description:
-          "Sistema para el Gobierno Regional del Cusco que da seguimiento y control a las inversiones regionales.",
-        url: "#projects",
+        slug: "investment-management", // <--- Proyecto #2
+        client: "QOSQOMPOSTA",
+        title: "ARQUITECTURA DE INFORMACIÓN Y DISEÑO WEB",
+        description: "Un proyecto para Qosqomposta enfocado en estructurar su información y diseñar una experiencia web alineada con su dinámica de trabajo.",
+        url: "/es/projects/investment-management",
+        image: "/images/projects/sigi-pre.png",
       },
     ],
     featuredStudyCase: {
-      client: "Gobierno Regional del Cusco",
-      title: "SIGI-PRE · Modernización de la gestión de inversiones",
+      slug: "sigi-pre-modernizing",
+      client: "CONECTO",
+      title: "CONEXIÓN CON MENTORES Y GUÍA PROFESIONAL",
       description:
-        "Caso de estudio sobre la simplificación del proceso interno de revisión de inversiones regionales, desde el acceso y los permisos hasta el seguimiento para la toma de decisiones.",
-      url: "#study-cases",
+        "Un caso de estudio sobre una aplicación diseñada para conectar personas con mentores y acompañar la orientación y crecimiento de su carrera profesional.",
+      url: "/es/study-cases/sigi-pre-modernizing",
+      image: "/images/study-cases/hero-preview.png",
+      detailImage: "/images/study-cases/sigi-pre.png",
     },
     studyCases: [
       {
-        client: "Gobierno Regional del Cusco",
-        title: "SIGI-PRE · Acceso e incorporación",
+        slug: "sigi-pre-onboarding",
+        client: "WEB TURISTICA",
+        title: "ARQUITECTURA DE INFORMACIÓN Y DISEÑO",
         description:
-          "Cómo se hizo más claro el inicio de sesión y la configuración inicial para equipos del sector público.",
-        url: "#study-cases",
+          "Un caso de estudio sobre el análisis, estructuración de información y diseño web enfocado en experiencias turísticas en la ciudad del Cusco.",
+        url: "/es/study-cases/sigi-pre-onboarding",
+        image: "/images/study-cases/sigi-pre.png",
       },
     ],
     aboutMe: {
@@ -366,7 +377,9 @@ export const homepages: Record<Locale, Homepage> = {
       description:
         "Siempre abierta a conversar sobre diseño, tecnología y nuevas oportunidades.",
       linkedIn: "/in/yanela-alvarez",
+      linkedInUrl: "https://www.linkedin.com/in/yanela-alvarez",
       behance: "/yanelaalvarez",
+      behanceUrl: "https://www.behance.net/yanelaalvarez",
     },
     labels: {
       home: "Inicio",

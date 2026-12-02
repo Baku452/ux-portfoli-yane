@@ -23,7 +23,10 @@ const { page } = Astro.props;
         {page.labels.caseStudiesTitle}
       </h2>
     </div>
-    <a class="study-case-more" href="#study-cases">
+    <a
+      class="study-case-more"
+      href={page.locale === "es" ? "/es/study-cases" : "/study-cases"}
+    >
       {page.labels.viewMore} <span aria-hidden="true">→</span>
     </a>
   </header>

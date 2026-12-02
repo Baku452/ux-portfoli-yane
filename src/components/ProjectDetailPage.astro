@@ -1,0 +1,179 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "./home/projects/ProjectCard.astro";
+import SiteFooter from "./home/SiteFooter.astro";
+import LanguageSwitch from "./site/LanguageSwitch.astro";
+import NavBar from "./site/NavBar.astro";
+import type { Homepage, Project } from "../content/homepage";
+
+interface Props {
+  page: Homepage;
+  project: Project;
+}
+
+const { page, project } = Astro.props;
+const isEs = page.locale === "es";
+
+const allProjects = [
+  ...(page.featuredProject ? [page.featuredProject] : []),
+  ...(page.projects ?? []),
+];
+
+const otherProjects = allProjects.filter((item) => item.slug !== project.slug);
+---
+
+<BaseLayout
+  title={`${project.title} — ${page.name}`}
+  description={project.description}
+  lang={page.locale}
+>
+  <div class="site-shell" id="top">
+    <NavBar labels={page.labels} locale={page.locale} activeSection="projects" />
+    <LanguageSwitch
+      locale={page.locale}
+      label={page.labels.languageSwitch}
+      href={isEs ? `/projects/${project.slug}` : `/es/projects/${project.slug}`}
+    />
+
+    <main class="content-layout">
+      <article class="project-detail">
+        <header class="detail-header">
+          <a href={isEs ? "/es/projects" : "/projects"} class="back-button">
+            <span aria-hidden="true">←</span>
+            {isEs ? "Volver a proyectos" : "Back to projects"}
+          </a>
+          <span class="project-client">{project.client}</span>
+          <h1 class="detail-title">{project.title}</h1>
+          <p class="detail-description">{project.description}</p>
+        </header>
+
+        {project.image && (
+          <figure class="detail-media">
+            <img
+              src={project.detailImage || project.image}
+              alt={project.title}
+            />          </figure>
+        )}
+      </article>
+
+      {otherProjects.length > 0 && (
+        <section class="other-projects" aria-labelledby="other-projects-title">
+          <h2 class="section-title" id="other-projects-title">
+            {isEs ? "Otros proyectos" : "Other projects"}
+          </h2>
+          <div class="projects-grid">
+            {otherProjects.map((item) => (
+              <ProjectCard project={item} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <SiteFooter page={page} />
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .project-detail {
+    padding-top: 64px;
+  }
+
+  .detail-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 36px;
+  }
+
+  .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 30px;
+    margin-bottom: 36px;
+    border-radius: 999px;
+    background: var(--button-background);
+    color: var(--button-text);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .back-button span {
+    font-size: 1.3rem;
+    line-height: 0.8;
+  }
+
+  .project-client {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-pill-border);
+    border-radius: 999px;
+    background: var(--card-pill-background);
+    color: var(--highlight-purple);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+  }
+
+  .detail-title {
+    margin: 0;
+    color: var(--subheadline);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .detail-description {
+    width: 100%;
+    max-width: none;
+    margin: 18px 0 0;
+    color: color-mix(in srgb, var(--subheadline) 65%, var(--illustration-main));
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .detail-media {
+    margin: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--illustration-main);
+  }
+
+  .detail-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .other-projects {
+    width: 100%;
+  }
+
+  .other-projects .section-title {
+    margin-bottom: 32px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 920px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .back-button {
+      padding: 12px 18px;
+      font-size: 0.8rem;
+    }
+  }
+</style>

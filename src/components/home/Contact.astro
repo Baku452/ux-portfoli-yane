@@ -8,9 +8,24 @@ interface Props {
 
 const { page } = Astro.props;
 const contactRows = [
-  { label: "Email", value: page.email, href: `mailto:${page.email}` },
-  { label: "LinkedIn", value: page.contact.linkedIn, href: "#contact" },
-  { label: "Behance", value: page.contact.behance, href: "#contact" },
+  {
+    label: page.labels.email,
+    value: page.email,
+    href: `mailto:${page.email}`,
+    external: false,
+  },
+  {
+    label: "LinkedIn",
+    value: page.contact.linkedIn,
+    href: "https://www.linkedin.com/in/yanela-alvarez",
+    external: true,
+  },
+  {
+    label: "Behance",
+    value: page.contact.behance,
+    href: "https://www.behance.net/auroraalba7",
+    external: true,
+  },
 ];
 ---
 
@@ -32,7 +47,13 @@ const contactRows = [
         <div>
           <dt>{row.label}</dt>
           <dd>
-            <a href={row.href}>{row.value}</a>
+            <a
+              href={row.href}
+              target={row.external ? "_blank" : undefined}
+              rel={row.external ? "noopener noreferrer" : undefined}
+            >
+              {row.value}
+            </a>
           </dd>
         </div>
       ))}

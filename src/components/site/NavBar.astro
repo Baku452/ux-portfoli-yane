@@ -1,47 +1,56 @@
 ---
 import { Icon } from "astro-icon/components";
-import type { Labels } from "../../content/homepage";
+import type { Labels, Locale } from "../../content/homepage";
 
 interface Props {
   labels: Labels;
+  locale?: Locale;
+  activeSection?: "projects" | "study-cases";
 }
 
-const { labels } = Astro.props;
+const { labels, locale, activeSection } = Astro.props;
+const isSubpage = Boolean(activeSection);
+const isEs = locale === "es" || Astro.url.pathname.startsWith("/es");
+const homeBase = isEs ? "/es/" : "/";
+const prefix = isSubpage ? homeBase : "";
 ---
 
 <aside class="side-rail" data-nav-rail>
-  <a class="monogram" href="#top" aria-label={labels.home}>
+  <a class="monogram" href={isSubpage ? homeBase : "#top"} aria-label={labels.home}>
     <img src="/favicon.svg" alt="" width="47" height="47" />
   </a>
   <nav aria-label={labels.home}>
-    <a class="active" href="#top" aria-label={labels.home}>
+    <a class={!isSubpage ? "active" : ""} href={isSubpage ? homeBase : "#top"} aria-label={labels.home}>
       <Icon name="hugeicons:home-03" size={20} />
       <span class="nav-label">{labels.home}</span>
     </a>
-    <a href="#projects" aria-label={labels.projects}>
+    <a class={activeSection === "projects" ? "active" : ""} href={`${prefix}#projects`} aria-label={labels.projects}>
       <Icon name="hugeicons:grid-view" size={20} />
       <span class="nav-label">{labels.projects}</span>
     </a>
-    <a href="#study-cases" aria-label={labels.caseStudies}>
+    <a class={activeSection === "study-cases" ? "active" : ""} href={`${prefix}#study-cases`} aria-label={labels.caseStudies}>
       <Icon name="hugeicons:file-01" size={20} />
       <span class="nav-label">{labels.caseStudies}</span>
     </a>
-    <a href="#about-me" aria-label={labels.about}>
+    <a href={`${prefix}#about-me`} aria-label={labels.about}>
       <Icon name="hugeicons:user" size={20} />
       <span class="nav-label">{labels.about}</span>
     </a>
   </nav>
-  <a class="rail-mail" href="#contact" aria-label={labels.email}>
+  <a class="rail-mail" href={`${prefix}#contact`} aria-label={labels.email}>
     <Icon name="hugeicons:mail-01" size={19} />
   </a>
 </aside>
 
 <script>
-  const rail = document.querySelector<HTMLElement>("[data-nav-rail]");
-  const compactNav = window.matchMedia("(max-width: 650px)");
-  let widthAnimation: Animation | undefined;
+  const initNavRail = () => {
+    const rail = document.querySelector<HTMLElement>("[data-nav-rail]");
+    if (!rail || rail.dataset.initialized === "true") return;
+    rail.dataset.initialized = "true";
 
-  if (rail) {
+    const compactNav = window.matchMedia("(max-width: 650px)");
+    let widthAnimation: Animation | undefined;
+
     const updateRail = () => {
       if (compactNav.matches) {
         widthAnimation?.cancel();
@@ -83,43 +92,46 @@ const { labels } = Astro.props;
     rail.addEventListener("focusin", updateRail);
     rail.addEventListener("focusout", () => queueMicrotask(updateRail));
     compactNav.addEventListener("change", updateRail);
-  }
 
-  const links = document.querySelectorAll<HTMLAnchorElement>(
-    '.side-rail a[href^="#"]',
-  );
-  const sections = [...document.querySelectorAll<HTMLElement>("[data-nav-section]")];
-  let activeFrame = 0;
+    const sections = [...document.querySelectorAll<HTMLElement>("[data-nav-section]")];
+    if (sections.length === 0) return;
 
-  const updateActiveLink = () => {
-    const marker = window.innerHeight * 0.35;
-    let current: HTMLElement | undefined = sections[0];
+    const links = document.querySelectorAll<HTMLAnchorElement>('.side-rail a[href^="#"]');
+    let activeFrame = 0;
 
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= marker) current = section;
-    }
+    const updateActiveLink = () => {
+      const marker = window.innerHeight * 0.35;
+      let current: HTMLElement | undefined = sections[0];
 
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      current = sections.at(-1);
-    }
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= marker) current = section;
+      }
 
-    links.forEach((link) => {
-      const active = link.hash === `#${current?.id}` && !link.classList.contains("monogram");
-      link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections.at(-1);
+      }
+
+      links.forEach((link) => {
+        const active = link.hash === `#${current?.id}` && !link.classList.contains("monogram");
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    const scheduleActiveUpdate = () => {
+      if (activeFrame) return;
+      activeFrame = requestAnimationFrame(() => {
+        activeFrame = 0;
+        updateActiveLink();
+      });
+    };
+
+    window.addEventListener("scroll", scheduleActiveUpdate, { passive: true });
+    window.addEventListener("resize", scheduleActiveUpdate);
+    updateActiveLink();
   };
 
-  const scheduleActiveUpdate = () => {
-    if (activeFrame) return;
-    activeFrame = requestAnimationFrame(() => {
-      activeFrame = 0;
-      updateActiveLink();
-    });
-  };
-
-  window.addEventListener("scroll", scheduleActiveUpdate, { passive: true });
-  window.addEventListener("resize", scheduleActiveUpdate);
-  updateActiveLink();
+  document.addEventListener("astro:page-load", initNavRail);
+  initNavRail();
 </script>
